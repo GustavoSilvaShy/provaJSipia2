@@ -1,0 +1,13 @@
+<h1>Contatos</h1>
+<form action="<%= edit ? '/contatos/editar/'+edit.id : '/contatos/add' %>" method="POST">
+  <input type="text" name="nome" value="<%= edit ? edit.nome : '' %>" placeholder="Nome" required>
+  <input type="text" name="empresa" value="<%= edit ? edit.empresa : '' %>" placeholder="Empresa">
+  <input type="text" name="telefone" value="<%= edit ? edit.telefone : '' %>" placeholder="Telefone">
+  <button type="submit"><%= edit ? 'Atualizar' : 'Adicionar' %></button>
+</form>
+<table>
+  <% contatos.forEach(c => { %>
+    <tr><td><%= c.nome %></td><td><%= c.empresa %></td><td><%= c.telefone %></td>
+    <td><a href="/contatos/editar/<%= c.id %>">Editar</a> | <a href="/contatos/deletar/<%= c.id %>">Excluir</a></td></tr>
+  <% }) %>
+</table>
