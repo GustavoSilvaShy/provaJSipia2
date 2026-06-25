@@ -1,3 +1,41 @@
+<head><link rel="stylesheet" href="/style.css"></head>
 <h1>Fornecedores</h1>
-<p>Implemente o CRUD aqui.</p>
+<h2>Adicionar fornecedores</h2>
+
+
+    <form action="<%= edit ? '/fornecedores/editar/'+edit.id : '/fornecedores/add' %>" method="POST">
+
+        <input type="text" name="cnpj" value="<%= edit ? edit.cnpj : '' %>" placeholder="CNPJ" required>
+    
+        <input type="text" name="nome" value="<%= edit ? edit.nome : '' %>" placeholder="Nome" required>
+
+        <input type="text" name="endereco" value="<%= edit ? edit.endereco : '' %>" placeholder="Endereço" required> 
+
+        <input type="text" name="bairro" value="<%= edit ? edit.bairro : '' %>" placeholder="Bairro" required>
+
+        <input type="text" name="cidade" value="<%= edit ? edit.cidade : '' %>" placeholder="Cidade" required>
+
+        <input type="text" name="estado" value="<%= edit ? edit.estado : '' %>" placeholder="Estado" required>
+
+        <button type="submit">adicionar</button>
+        </form>  
+        <br>
+        <h2>Lista de fornecedores   </h2> 
+        <br>         
+        <table>
+            <% fornecedores.forEach(c => { %>
+            <tr>
+                <td><%= c.cnpj %></td>
+                <td><%= c.nome %></td>
+                <td><%= c.endereco %></td>
+                <td><%= c.bairro %></td>
+                <td><%= c.cidade %></td>
+                <td><%= c.estado %></td>
+                <td><a href="/fornecedores/editar/<%= c.id %>">Editar</a> | <a href="/fornecedores/deletar/<%= c.id %>">Excluir</a></td>
+            </tr>
+            <% }) %>
+        </table>
+
+        <br><br><br>
+
 <a href="/">Voltar</a>
